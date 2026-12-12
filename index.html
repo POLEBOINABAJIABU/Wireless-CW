@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UH Campus Network Lab - 7COM2008</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; margin: 0; background: #f4f6f9; color: #222; }
+    header { background: #003d6b; color: #fff; padding: 24px 16px; text-align: center; }
+    main { max-width: 820px; margin: 24px auto; padding: 0 16px; }
+    section { background: #fff; border-radius: 8px; padding: 16px 20px; margin-bottom: 16px;
+              box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    h2 { color: #003d6b; margin-top: 0; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; }
+    th { background: #e8eef5; }
+    footer { text-align: center; font-size: 0.9em; color: #666; padding: 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>UH Campus Network Lab</h1>
+    <p>7COM2008 Wireless, Mobile and Cloud Networking - Task 3 static website</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>About this site</h2>
+      <p>This is a static website hosted on render.com. It is opened from host H1
+         inside a Mininet emulation, which reaches the internet through a NAT
+         gateway after passing three switches.</p>
+      <p>Student ID: 26000733</p>
+    </section>
+
+    <section>
+      <h2>Coursework networks</h2>
+      <table>
+        <tr><th>Task</th><th>Network</th><th>Tool</th></tr>
+        <tr><td>1</td><td>Wi-Fi with two access points and a moving station</td><td>Mininet-WiFi</td></tr>
+        <tr><td>2</td><td>Campus ring network controlled by SDN</td><td>Mininet + ONOS</td></tr>
+        <tr><td>3</td><td>Host reaching a cloud-hosted website</td><td>Mininet + render.com</td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>How this page reaches H1</h2>
+      <ol>
+        <li>H1 (10.0.0.1) sends the request to its default gateway, nat0 (10.0.0.254).</li>
+        <li>The request passes switches s1, s2 and s3.</li>
+        <li>nat0 rewrites the source address and forwards it to the internet.</li>
+        <li>render.com's CDN returns this page over HTTPS.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>Deployed on render.com from a GitHub repository.</footer>
+</body>
+</html>
